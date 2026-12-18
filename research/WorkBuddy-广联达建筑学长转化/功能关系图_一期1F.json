@@ -1,0 +1,242 @@
+{
+  "source": "Gaia architect adjacency_diagram.py 逻辑（纯 Python 重写，未装 networkx/scipy）",
+  "method": "弹簧-斥力布局（Kamada-Kawai 思想轻量替代），确定性 seed=7",
+  "spaces": [
+    {
+      "name": "原料验收 / 暂存",
+      "area": 230,
+      "zone": "一般区"
+    },
+    {
+      "name": "原料冷藏库（0~4℃）",
+      "area": 170,
+      "zone": "一般区"
+    },
+    {
+      "name": "原料冷冻库（-18℃）",
+      "area": 110,
+      "zone": "一般区"
+    },
+    {
+      "name": "辅料库",
+      "area": 80,
+      "zone": "一般区"
+    },
+    {
+      "name": "包材库",
+      "area": 110,
+      "zone": "一般区"
+    },
+    {
+      "name": "预处理 / 清洗 / 解冻",
+      "area": 300,
+      "zone": "准洁净区"
+    },
+    {
+      "name": "工器具清洗 / 消毒",
+      "area": 70,
+      "zone": "准洁净区"
+    },
+    {
+      "name": "成品冷藏库",
+      "area": 220,
+      "zone": "一般区"
+    },
+    {
+      "name": "成品发货暂存",
+      "area": 200,
+      "zone": "一般区"
+    },
+    {
+      "name": "制冷机房",
+      "area": 90,
+      "zone": "辅助"
+    },
+    {
+      "name": "配电室（防火分隔）",
+      "area": 60,
+      "zone": "辅助"
+    },
+    {
+      "name": "化验室",
+      "area": 70,
+      "zone": "辅助"
+    },
+    {
+      "name": "更衣 / 洗手 / 消毒 / 气闸（2 处）",
+      "area": 90,
+      "zone": "人员/物流净化"
+    },
+    {
+      "name": "卫生间",
+      "area": 40,
+      "zone": "辅助"
+    },
+    {
+      "name": "备品 / 维修间",
+      "area": 30,
+      "zone": "辅助"
+    }
+  ],
+  "adjacencies": [
+    {
+      "a": "原料验收 / 暂存",
+      "b": "预处理 / 清洗 / 解冻",
+      "strength": "required"
+    },
+    {
+      "a": "原料冷藏库（0~4℃）",
+      "b": "预处理 / 清洗 / 解冻",
+      "strength": "required"
+    },
+    {
+      "a": "成品冷藏库",
+      "b": "成品发货暂存",
+      "strength": "required"
+    },
+    {
+      "a": "成品发货暂存",
+      "b": "制冷机房",
+      "strength": "desired"
+    },
+    {
+      "a": "更衣 / 洗手 / 消毒 / 气闸（2 处）",
+      "b": "预处理 / 清洗 / 解冻",
+      "strength": "required"
+    },
+    {
+      "a": "预处理 / 清洗 / 解冻",
+      "b": "工器具清洗 / 消毒",
+      "strength": "required"
+    },
+    {
+      "a": "原料验收 / 暂存",
+      "b": "成品发货暂存",
+      "strength": "avoid"
+    },
+    {
+      "a": "原料冷冻库（-18℃）",
+      "b": "更衣 / 洗手 / 消毒 / 气闸（2 处）",
+      "strength": "avoid"
+    },
+    {
+      "a": "配电室（防火分隔）",
+      "b": "成品冷藏库",
+      "strength": "avoid"
+    }
+  ],
+  "audit": [
+    {
+      "a": "原料验收 / 暂存",
+      "b": "预处理 / 清洗 / 解冻",
+      "strength": "required",
+      "边距px": 80.6,
+      "目标边距px": 10,
+      "satisfied": false
+    },
+    {
+      "a": "原料冷藏库（0~4℃）",
+      "b": "预处理 / 清洗 / 解冻",
+      "strength": "required",
+      "边距px": 52.7,
+      "目标边距px": 10,
+      "satisfied": false
+    },
+    {
+      "a": "成品冷藏库",
+      "b": "成品发货暂存",
+      "strength": "required",
+      "边距px": 6.1,
+      "目标边距px": 10,
+      "satisfied": true
+    },
+    {
+      "a": "成品发货暂存",
+      "b": "制冷机房",
+      "strength": "desired",
+      "边距px": 141.1,
+      "目标边距px": 70,
+      "satisfied": false
+    },
+    {
+      "a": "更衣 / 洗手 / 消毒 / 气闸（2 处）",
+      "b": "预处理 / 清洗 / 解冻",
+      "strength": "required",
+      "边距px": -26.1,
+      "目标边距px": 10,
+      "satisfied": true
+    },
+    {
+      "a": "预处理 / 清洗 / 解冻",
+      "b": "工器具清洗 / 消毒",
+      "strength": "required",
+      "边距px": 85.2,
+      "目标边距px": 10,
+      "satisfied": false
+    },
+    {
+      "a": "原料验收 / 暂存",
+      "b": "成品发货暂存",
+      "strength": "avoid",
+      "边距px": 334.6,
+      "目标边距px": 420,
+      "satisfied": true
+    },
+    {
+      "a": "原料冷冻库（-18℃）",
+      "b": "更衣 / 洗手 / 消毒 / 气闸（2 处）",
+      "strength": "avoid",
+      "边距px": 340.9,
+      "目标边距px": 420,
+      "satisfied": true
+    },
+    {
+      "a": "配电室（防火分隔）",
+      "b": "成品冷藏库",
+      "strength": "avoid",
+      "边距px": 304.3,
+      "目标边距px": 420,
+      "satisfied": true
+    }
+  ],
+  "honest_report": {
+    "total": 9,
+    "satisfied": 5,
+    "unsatisfied": [
+      {
+        "a": "原料验收 / 暂存",
+        "b": "预处理 / 清洗 / 解冻",
+        "strength": "required",
+        "边距px": 80.6,
+        "目标边距px": 10,
+        "satisfied": false
+      },
+      {
+        "a": "原料冷藏库（0~4℃）",
+        "b": "预处理 / 清洗 / 解冻",
+        "strength": "required",
+        "边距px": 52.7,
+        "目标边距px": 10,
+        "satisfied": false
+      },
+      {
+        "a": "成品发货暂存",
+        "b": "制冷机房",
+        "strength": "desired",
+        "边距px": 141.1,
+        "目标边距px": 70,
+        "satisfied": false
+      },
+      {
+        "a": "预处理 / 清洗 / 解冻",
+        "b": "工器具清洗 / 消毒",
+        "strength": "required",
+        "边距px": 85.2,
+        "目标边距px": 10,
+        "satisfied": false
+      }
+    ],
+    "note": "布局无法同时满足所有约束：required 对过远 / avoid 对过近须在平面深化时人工调整，本图只作前期关系推演，不是平面排布"
+  },
+  "boundary": "功能关系为工艺推断（GB 14881 / GB/T 44142-2024 经验），待甲方工艺确认；非施工图、非洁净等级核定"
+}
