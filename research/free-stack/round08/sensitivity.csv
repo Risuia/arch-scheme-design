@@ -1,0 +1,16 @@
+test,variant,gate_x_m,disk_diameter_m,gate_hall,hall_wc,hall_store,hall_pantry
+gate-position,A,5,0.9,25.2,10.2,14.2,12.2
+gate-position,B,5,0.9,27.2,11.05,13.25,15.4
+gate-position,A2,5,0.9,18.3,10.2,14.2,12.2
+gate-position,A,17,0.9,36.15,10.2,14.2,12.2
+gate-position,B,17,0.9,15.75,11.05,13.25,15.4
+gate-position,A2,17,0.9,11.25,10.2,14.2,12.2
+gate-position,A,29,0.9,30.15,10.2,14.2,12.2
+gate-position,B,29,0.9,27.75,11.05,13.25,15.4
+gate-position,A2,29,0.9,23.25,10.2,14.2,12.2
+disk-diameter,A,17,0.8,35.95,10.2,14.2,12.2
+disk-diameter,B,17,0.8,15.75,11.05,13.25,15.4
+disk-diameter,A2,17,0.8,11.25,10.2,14.2,12.2
+disk-diameter,A,17,1.1,,,,
+disk-diameter,B,17,1.1,15.75,,,
+disk-diameter,A2,17,1.1,,,,

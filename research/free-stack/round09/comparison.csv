@@ -1,0 +1,4 @@
+variant,model_parts,preserved_original_parts,roof_projection_m2,forecourt_covered_m2,paving_m2,arrival_covered_m,arrival_outdoor_m,min_new_obstacle_distance_m,bench_length_m,roof_plate_geometry_m3,summer_noon_forecourt_canopy_shadow_m2,summer_mean_forecourt_canopy_shadow_m2,winter_mean_forecourt_canopy_shadow_m2
+A2,107,106,4.08,2.04,15,0.6,8.825,,0,0.4896005104064859,0.05719525937894632,0.3700294939635565,0
+A3,111,105,17.04,15,15,3,8.825,1.305,3.2,2.494801754379328,12.078324987135755,7.460871930851954,0
+A4,114,104,60,15,60,3,8.825,1.715,6,9.000005722045898,11.80373669176911,11.785074942172624,0

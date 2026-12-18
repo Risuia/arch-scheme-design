@@ -1,0 +1,58 @@
+{
+  "a": {
+    "output": {
+      "opaque_slice_after_glb_readback_delta_m2": 0.00005574225743217531,
+      "roof_top_z_m": 3.7999999523162837,
+      "dimension_values_m": [
+        20,
+        20,
+        12,
+        12,
+        12,
+        3.5999999999999996
+      ],
+      "source_plan_unchanged": true
+    },
+    "height-test": {
+      "opaque_slice_after_glb_readback_delta_m2": 0.000055742257431127335,
+      "roof_top_z_m": 4.099999904632568,
+      "dimension_values_m": [
+        20,
+        20,
+        12,
+        12,
+        12,
+        3.9000000000000004
+      ],
+      "source_plan_unchanged": true
+    }
+  },
+  "b": {
+    "output": {
+      "opaque_slice_after_glb_readback_delta_m2": 0.000052185052055996804,
+      "roof_top_z_m": 3.7999999523162837,
+      "dimension_values_m": [
+        16,
+        16,
+        15,
+        15,
+        16,
+        3.5999999999999996
+      ],
+      "source_plan_unchanged": true
+    },
+    "height-test": {
+      "opaque_slice_after_glb_readback_delta_m2": 0.00005218505205929265,
+      "roof_top_z_m": 4.099999904632568,
+      "dimension_values_m": [
+        16,
+        16,
+        15,
+        15,
+        16,
+        3.9000000000000004
+      ],
+      "source_plan_unchanged": true
+    }
+  }
+}
