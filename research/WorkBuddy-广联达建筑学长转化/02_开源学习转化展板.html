@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>开源学习转化 02 · 广联达 / 建筑学长 / Gaia</title>
+<style>
+  :root{
+    --ink:#1C2A3A; --brick:#B25B4D; --steel:#5E6B78; --green:#2F7D57;
+    --paper:#FBFAF7; --line:#C9CDD2; --soft:#EDEEEA; --white:#FFFFFF; --amber:#B8843C;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#E9EAE6;font-family:"Source Han Sans SC","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);padding:28px;display:flex;justify-content:center}
+  .sheet{width:1240px;background:var(--paper);border:1px solid var(--line);padding:34px 40px 26px}
+  .phead{border-bottom:3px solid var(--ink);padding-bottom:12px;margin-bottom:8px;display:flex;align-items:flex-end;justify-content:space-between}
+  .phead .l .ch{font-size:31px;font-weight:700;letter-spacing:2px}
+  .phead .l .en{font-size:13px;color:var(--steel);letter-spacing:3px;margin-top:2px}
+  .phead .r{text-align:right;font-size:12px;color:var(--steel);line-height:1.7}
+  .phead .r b{color:var(--ink);font-weight:500}
+  .proj{font-size:13px;font-weight:500;color:var(--steel);margin:8px 0 18px;letter-spacing:.5px;border-left:3px solid var(--brick);padding-left:9px}
+  .lead{background:var(--ink);color:#fff;padding:12px 18px;font-size:13px;line-height:1.75;margin-bottom:22px}
+  .lead b{color:#F0A99E}
+  .sec-title{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+  .sec-title .no{background:var(--ink);color:#fff;font-size:12px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .sec-title h2{font-size:17px;font-weight:700;letter-spacing:1px}
+  .sec-title .en{font-size:11px;color:var(--steel);letter-spacing:2px;text-transform:uppercase}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+  .card{background:var(--white);border:1px solid var(--line);padding:15px 16px;position:relative}
+  .card .tag{position:absolute;top:0;right:0;font-size:10px;color:#fff;background:var(--brick);padding:2px 8px}
+  .card.g .tag{background:var(--green)} .card.a .tag{background:var(--amber)}
+  .card h3{font-size:14px;font-weight:700;margin-bottom:2px}
+  .card .src{font-size:10px;color:var(--steel);letter-spacing:.5px;margin-bottom:10px}
+  .card .kv{font-size:11px;color:var(--ink);line-height:1.8}
+  .card .kv b{color:var(--brick);font-weight:700;font-size:13px}
+  .card .note{font-size:10px;color:var(--steel);border-top:1px dashed var(--line);margin-top:9px;padding-top:7px;line-height:1.6}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+  .panel{background:var(--white);border:1px solid var(--line);padding:15px 17px}
+  .panel h4{font-size:13px;font-weight:700;margin-bottom:2px}
+  .panel .sub{font-size:10px;color:var(--steel);margin-bottom:11px;letter-spacing:.5px}
+  table{width:100%;border-collapse:collapse;font-size:11px}
+  th{background:var(--soft);color:var(--steel);font-weight:600;text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+  td{padding:5px 6px;border-bottom:1px dashed var(--line);line-height:1.5}
+  td.num{font-weight:700;color:var(--ink)}
+  .bad{color:var(--brick);font-weight:700}
+  .ok{color:var(--green);font-weight:700}
+  .gapbox{background:#FBEFEA;border-left:3px solid var(--brick);padding:9px 12px;font-size:11px;line-height:1.7;margin-top:10px;color:#6E3B33}
+  .gapbox b{color:var(--brick)}
+  .svgwrap{background:var(--white);border:1px solid var(--line);padding:8px;display:flex;justify-content:center}
+  .svgwrap img{width:100%;max-width:560px;height:auto;display:block}
+  .audit{font-size:10.5px;line-height:1.65}
+  .audit div{padding:3px 0;border-bottom:1px dashed var(--line)}
+  .audit .s{color:var(--green)} .audit .u{color:var(--brick);font-weight:600}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .pill{font-size:10px;border:1px solid var(--steel);color:var(--steel);padding:2px 7px;border-radius:2px}
+  .pill.on{border-color:var(--brick);color:var(--brick)}
+  .foot{border-top:2px solid var(--ink);padding-top:10px;margin-top:6px;font-size:10.5px;color:var(--steel);line-height:1.75;display:flex;justify-content:space-between;gap:24px}
+  .foot .l{flex:1.4} .foot .r{flex:1}
+  .foot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="phead">
+    <div class="l"><div class="ch">开源学习 · 前后端同步转化</div><div class="en">OPEN-SOURCE LEARNING · FRONT &amp; BACK END</div></div>
+    <div class="r"><b>浏阳诚诚食品 · XG-3-C19-2</b><br>学习转化 02 ｜ 2026-12-18<br>汇报稿 · 方案阶段</div>
+  </div>
+  <div class="proj">三条开源内核 → 三个可运行模块（后端）+ 一张成品展板（前端）｜ 数据全部来自同源几何，未接外部账号、未装额外依赖</div>
+  <div class="lead">这一轮学的不是"功能清单"，而是三条<b>内核</b>：广联达的"过程算量共用模型"、建筑学长的"套图/图层拆分作业结构"、Gaia 的"相邻关系推演 + 诚实报告未满足约束"。每条都同时做了<b>后端逻辑</b>（可运行模块）与<b>前端呈现</b>（本页可视化），前后端同源、同步验收——不再只交 JSON 和报告。</div>
+
+  <div class="sec-title"><span class="no">01</span><h2>三条内核 → 三个模块</h2><span class="en">LEARNED → BUILT</span></div>
+  <div class="grid3">
+    <div class="card">
+      <span class="tag">后端 + 前端</span>
+      <h3>广联达 · 过程算量</h3>
+      <div class="src">CONCETTO 报道 · ifc_takeoff.py</div>
+      <div class="kv">从 IFC 真实柱几何算量<br>柱混凝土 <b>355.50 m³</b> ／ 模板 <b>2133 m²</b><br>316 根 · 带计算式可复核</div>
+      <div class="note">学到"一个模型反复用"，不再只做建面×单方估算；前端见右侧对照表。</div>
+    </div>
+    <div class="card g">
+      <span class="tag">后端 + 前端</span>
+      <h3>建筑学长 · 套图生产</h3>
+      <div class="src">公开教程/评测 · look_suite.py</div>
+      <div class="kv">三案 × 5 视角 = <b>15</b> 张作业<br>彩总/人视/鸟瞰/剖透视/爆炸<br>8 层图层拆分 · A案残留词 <b>0</b></div>
+      <div class="note">学到"把表现做成可执行作业结构"，提示词动态随案变化；前端见右侧作业矩阵。</div>
+    </div>
+    <div class="card a">
+      <span class="tag">后端 + 前端</span>
+      <h3>Gaia · 相邻推演</h3>
+      <div class="src">adjacency_diagram.py · adjacency_study.py</div>
+      <div class="kv">15 房间 · 9 条相邻关系<br>满足 <b>5</b> ／ 未满足 <b>4</b><br>纯 Python，未装 networkx/scipy</div>
+      <div class="note">学到"气泡∝√面积 + 诚实报告未满足约束"；前端见下方关系图。</div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div class="panel">
+      <h4>广联达内核 · 图模算量 ↔ 单方估算 交叉对照</h4>
+      <div class="sub">同一份 IFC → 图模同源校验 + 算量；两条口径并列，不可直接相减</div>
+      <table>
+        <tr><th>方案</th><th>柱根数</th><th>混凝土 m³</th><th>模板 m²</th><th>单方法厂房土建(元)</th></tr>
+        <tr><td>A</td><td class="num">316</td><td class="num">355.50</td><td class="num">2133</td><td>30,194,400</td></tr>
+        <tr><td>B</td><td class="num">316</td><td class="num">355.50</td><td class="num">2133</td><td>30,194,400</td></tr>
+        <tr><td>C</td><td class="num">316</td><td class="num">355.50</td><td class="num">2133</td><td>30,194,400</td></tr>
+      </table>
+      <div class="gapbox"><b>学习中发现并如实记录的缺口：</b>三案建筑尺寸其实不同（A 一期 79.2×30、C 旋转 30×79.2），柱数与算量却完全相同——IFC 柱网跨数写死（厂房 8×3、办公 4×4）。C 案旋转后柱网间距变成 <b>3.75×26.40m</b>（远超工业常用 6~10m）仍算 316 根。"数模联动"只联动了间距、未联动构件数量，这一差距已记录，未掩盖。</div>
+    </div>
+    <div class="panel">
+      <h4>建筑学长内核 · 三案套图作业矩阵</h4>
+      <div class="sub">文案随案变化，禁 A 案专属词；每张带工程硬约束负面词 + 图层遮罩</div>
+      <table>
+        <tr><th>方案</th><th>类型</th><th>入口序列（动态）</th><th>视角</th></tr>
+        <tr><td>A</td><td>推荐方案</td><td>西向轴线广场</td><td class="num">5</td></tr>
+        <tr><td>B</td><td>比选一</td><td>南向前院广场</td><td class="num">5</td></tr>
+        <tr><td>C</td><td>比选二</td><td>北入口庭院</td><td class="num">5</td></tr>
+      </table>
+      <div class="pills">
+        <span class="pill on">V1 彩总</span><span class="pill on">V2 人视</span><span class="pill on">V3 鸟瞰</span>
+        <span class="pill on">V4 剖透视</span><span class="pill on">V5 爆炸轴测</span>
+      </div>
+      <div class="pills" style="margin-top:6px">
+        <span class="pill">红线</span><span class="pill">建筑</span><span class="pill">道路</span><span class="pill">广场</span>
+        <span class="pill">草地</span><span class="pill">树木</span><span class="pill">水体(禁)</span><span class="pill">停车/装卸</span>
+      </div>
+      <div class="note" style="font-size:10px;color:var(--steel);border-top:1px dashed var(--line);margin-top:11px;padding-top:7px;line-height:1.7">AI 出图守不住红线颜色/道路走向/层数可数性——工程事实以同源几何 + A2 出图件为准；作业包只组织表现，不冒充报审图。</div>
+    </div>
+  </div>
+
+  <div class="sec-title"><span class="no">02</span><h2>Gaia 内核 · 功能关系推演（前端可视化）</h2><span class="en">ADJACENCY / FRONT-END</span></div>
+  <div class="row2">
+    <div class="svgwrap"><img src="../功能关系图_一期1F.svg" alt="一期厂房1F功能关系图"></div>
+    <div class="panel">
+      <h4>约束满足度审计（诚实报告）</h4>
+      <div class="sub">一个布局无法同时满足所有相邻要求——未满足项如实列出，留待平面深化调整</div>
+      <div class="audit">
+        <div><span class="s">✓</span> 原料验收 ↔ 预处理（required）</div>
+        <div><span class="s">✓</span> 原料冷藏 ↔ 预处理（required）</div>
+        <div><span class="s">✓</span> 成品发货 ↔ 制冷机房（desired）</div>
+        <div><span class="s">✓</span> 成品冷藏 ↔ 发货暂存（required）</div>
+        <div><span class="s">✓</span> 更衣 ↔ 预处理（required）</div>
+        <div><span class="u">✗</span> 原料验收 ↔ 预处理：边距 80.6px / 目标 10px</div>
+        <div><span class="u">✗</span> 原料冷藏 ↔ 预处理：边距 52.7px / 目标 10px</div>
+        <div><span class="u">✗</span> 成品发货 ↔ 制冷机房：边距 141.1px / 目标 70px</div>
+        <div><span class="u">✗</span> 预处理 ↔ 工器具清洗：边距 85.2px / 目标 10px</div>
+      </div>
+      <div class="note" style="font-size:10px;color:var(--steel);border-top:1px dashed var(--line);margin-top:9px;padding-top:7px;line-height:1.7">气泡面积 ∝ √房间面积，相对大小诚实；实线 required、虚线 desired、红虚线 avoid。此图是关系推演，不是平面排布；房间真实位置由功能排布与建筑平面决定。</div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="l"><b>前后端同步</b>：后端三个模块（ifc_takeoff / look_suite / adjacency_study）均实跑 PASS；前端本页与后端 JSON/SVG 同源，数据不重录、不改算。SVG 由后端产物直接引用，非手工重画。</div>
+    <div class="r"><b>诚实边界</b>：柱截面/墙厚为方案推定；相邻关系为工艺经验推断待甲方确认；AI 表现不替代报审图。数模联动缺口已定位，修复需另行授权。</div>
+  </div>
+</div>
+</body>
+</html>
