@@ -1,0 +1,156 @@
+{
+  "generated": "2026-12-18 14:50:41",
+  "source": "Risuia/arch-scheme-design@03bf4ff research/ROUND08 场景可达性方法吸收",
+  "method": "场地级 1m 栅格 8 邻域 BFS；障碍=建筑 footprint；目标=广场/主入口/装卸环",
+  "boundary": "场地级粗栅格，不含室内墙/家具/门扇/高差；非消防/无障碍/室内疏散验收；等效矩形非真实红线",
+  "plans": [
+    {
+      "id": "A",
+      "scenarios": {
+        "S1_ped_gate_to_plaza": {
+          "ok": true,
+          "length_m": 7.0,
+          "turns": 0
+        },
+        "S2_plaza_to_office_door": {
+          "ok": true,
+          "length_m": 13.0,
+          "turns": 0
+        },
+        "S1S2_total": {
+          "ok": true,
+          "length_m": 20.0,
+          "turns": 0
+        },
+        "S3_freight_to_一期厂房": {
+          "ok": true,
+          "length_m": 66.9,
+          "turns": 2
+        },
+        "S3_freight_to_二期厂房": {
+          "ok": true,
+          "length_m": 13.0,
+          "turns": 0
+        }
+      },
+      "cross_cells": 0,
+      "door_center_inside_office": true,
+      "checks": [
+        [
+          "人行门→广场→办公主入口 场地级连通",
+          true,
+          "路径 20.0 m / 转折 0 段"
+        ],
+        [
+          "货运门→两厂房装卸面 场地级连通",
+          true,
+          "2 栋可达"
+        ],
+        [
+          "人货路径场地级交叉格数（越少越好，0 为理想）",
+          true,
+          "0 格交叉"
+        ]
+      ]
+    },
+    {
+      "id": "B",
+      "scenarios": {
+        "S1_ped_gate_to_plaza": {
+          "ok": true,
+          "length_m": 7.0,
+          "turns": 0
+        },
+        "S2_plaza_to_office_door": {
+          "ok": true,
+          "length_m": 26.0,
+          "turns": 0
+        },
+        "S1S2_total": {
+          "ok": true,
+          "length_m": 33.0,
+          "turns": 0
+        },
+        "S3_freight_to_一期厂房": {
+          "ok": true,
+          "length_m": 66.9,
+          "turns": 2
+        },
+        "S3_freight_to_二期厂房": {
+          "ok": true,
+          "length_m": 14.0,
+          "turns": 0
+        }
+      },
+      "cross_cells": 0,
+      "door_center_inside_office": false,
+      "checks": [
+        [
+          "人行门→广场→办公主入口 场地级连通",
+          true,
+          "路径 33.0 m / 转折 0 段"
+        ],
+        [
+          "货运门→两厂房装卸面 场地级连通",
+          true,
+          "2 栋可达"
+        ],
+        [
+          "人货路径场地级交叉格数（越少越好，0 为理想）",
+          true,
+          "0 格交叉"
+        ]
+      ]
+    },
+    {
+      "id": "C",
+      "scenarios": {
+        "S1_ped_gate_to_plaza": {
+          "ok": true,
+          "length_m": 7.0,
+          "turns": 0
+        },
+        "S2_plaza_to_office_door": {
+          "ok": true,
+          "length_m": 16.0,
+          "turns": 0
+        },
+        "S1S2_total": {
+          "ok": true,
+          "length_m": 23.0,
+          "turns": 0
+        },
+        "S3_freight_to_一期厂房": {
+          "ok": true,
+          "length_m": 70.0,
+          "turns": 0
+        },
+        "S3_freight_to_二期厂房": {
+          "ok": true,
+          "length_m": 9.8,
+          "turns": 1
+        }
+      },
+      "cross_cells": 0,
+      "door_center_inside_office": true,
+      "checks": [
+        [
+          "人行门→广场→办公主入口 场地级连通",
+          true,
+          "路径 23.0 m / 转折 0 段"
+        ],
+        [
+          "货运门→两厂房装卸面 场地级连通",
+          true,
+          "2 栋可达"
+        ],
+        [
+          "人货路径场地级交叉格数（越少越好，0 为理想）",
+          true,
+          "0 格交叉"
+        ]
+      ]
+    }
+  ],
+  "hard_fail": 0
+}
