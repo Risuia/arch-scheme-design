@@ -1,4 +1,6 @@
 # WorkBuddy / Codex · 建筑方案共享入口
+
+> [跨项目复用入口](reuse-lab/README.md) · 新开发、换模型或重复报错时，先在 reuse-lab 目录运行 `python reuse.py find "任务关键词"`，查已有工具和失败样本。先复跑最小用例，只开发剩余缺口。用 `learn` 保存可复现经验，保留本项目原有设计与审查要求。
 在 Risuia/arch-scheme-design 的 main 分支工作。记录实际读取的提交号和输入版本。
 1. 先读 [SKILL.md](SKILL.md) 和 [口径约定](docs/00-口径契约与状态约定.md)，再查 [R16.2 研究与验收](research/WorkBuddy-R16.md) 与 [历史研究索引](research/README.md)。
 2. 当前模型即可执行。优先读取已有方案和真实项目资料，区分历史证据与本次运行。无需等待第二模型，禁止代填回读。
