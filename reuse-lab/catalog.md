@@ -89,3 +89,22 @@ AutodeskUniversity | [Integrate Vehicle Tracking into Your Workflow · Autodesk 
 GitHub讨论 | [Flattening Nested Blocks: A Simple Guide · mozman ezdxf · Discuss](https://github.com/mozman/ezdxf/discussions/914) | 嵌套块坐标复现 | 线索 | 仅索引
 官方文档 | [shapely.intersects — Shapely 2.2.0 documentation](https://shapely.readthedocs.io/en/stable/reference/shapely.intersects.html) | 相交包含触边需附加面积测试 | 线索 | 仅索引
 
+## 第二批 · 本地执行、模型接口、项目反馈
+
+领域 | 来源 | 用途与反例 | 证据 | 许可线索
+---|---|---|---|---
+增量任务 | [snakemake/snakemake](https://github.com/snakemake/snakemake) | DAG缺产物重跑 | R 0a47a192bf | 待查
+任务编排 | [dagster-io/dagster](https://github.com/dagster-io/dagster) | 资产依赖与局部重算 | R cfde4bc118 | 待查
+AI审核 | [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai) | 结构化工具返回 | R 785c5e91fa | 待查
+结构化输出 | [dottxt-ai/outlines](https://github.com/dottxt-ai/outlines) | 本地模型约束JSON | R ff9a075f31 | 待查
+输入验证 | [guardrails-ai/guardrails](https://github.com/guardrails-ai/guardrails) | 错误参数拒收 | R ad2b492d82 | 待查
+成本追踪 | [langfuse/langfuse](https://github.com/langfuse/langfuse) | 样本脱敏及自托管 | R 69740e1cd8 | 待查
+模型切换 | [simonw/llm](https://github.com/simonw/llm) | 同请求跨模型复核 | R 5f246f21fd | 待查
+本地模型 | [ollama/ollama](https://github.com/ollama/ollama) | 离线审核与资源占用 | R 2a7dd787dc | 待查
+工具调用 | [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) | 只开放白名单接口 | R dfabb81b6f | 待查
+BIM问题 | [buildingSMART/BCF-XML](https://github.com/buildingSMART/BCF-XML) | 视点与问题单关联 | R 4aede18ed5 | 待查
+模型交换 | [specklesystems/specklepy](https://github.com/specklesystems/specklepy) | 核对构件身份 | R 06bcc212bc | 待查
+参数化几何 | [compas-dev/compas](https://github.com/compas-dev/compas) | 坐标系往返 | R 472eb8da11 | 待查
+场地 | [OSMBuildings/OSMBuildings](https://github.com/OSMBuildings/OSMBuildings) | 周边体量与实测偏差 | R 3f29e97b46 | 待查
+园区 | [ladybug-tools/dragonfly-core](https://github.com/ladybug-tools/dragonfly-core) | 街区体量到环境模型 | R ab465564f0 | 待查
+场地 | [QGIS/QGIS](https://github.com/QGIS/QGIS) | 坐标和用地叠合 | R 6b31e11f09 | 待查
