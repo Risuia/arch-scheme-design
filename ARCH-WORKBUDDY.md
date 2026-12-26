@@ -1,9 +1,9 @@
 # WorkBuddy / Codex · 建筑方案共享入口
 
-本地执行与审核先读 [WORKFLOW.md](reuse-lab/WORKFLOW.md)。在 reuse-lab 内跑 python check_flow.py，按证据编号审核。现支持资料检索、旧版停车角点去重与轴对齐矩形间距检查。
+先读 [长期经营原则与当前目标](reuse-lab/WORKFLOW.md#长期经营原则)，执行其中七阶段决策及冻结边界。正式立项、重试投入、拟交付时由执行者运行 reuse-lab/decision.py 检查已有交接记录。STOP 必须停止，HOLD 暂停对应动作，REVIEW_ONLY 不授予放行。不得改字段绕过实际冻结或专业阻断。常规讨论不填表，避免重复汇报。 仅执行 ReuseLab 计算任务时先在 reuse-lab 内跑 python check_flow.py。现支持资料检索、旧版停车角点去重与轴对齐矩形间距检查。
 > [跨项目复用入口](reuse-lab/README.md) · 新开发、换模型或重复报错时，先在 reuse-lab 目录运行 `python reuse.py find "任务关键词"`，查已有工具和失败样本。先复跑最小用例，只开发剩余缺口。用 `learn` 保存可复现经验，保留本项目原有设计与审查要求。
 在 Risuia/arch-scheme-design 的 main 分支工作。记录实际读取的提交号和输入版本。
-1. 先读 [SKILL.md](SKILL.md) 和 [口径约定](docs/00-口径契约与状态约定.md)，再查 [R16.2 研究与验收](research/WorkBuddy-R16.md) 与 [历史研究索引](research/README.md)。
+1. 进入建筑设计生产时先读 [SKILL.md](SKILL.md) 和 [口径约定](docs/00-口径契约与状态约定.md)，再查 [R16.2 研究与验收](research/WorkBuddy-R16.md) 与 [历史研究索引](research/README.md)。
 2. 当前模型即可执行。优先读取已有方案和真实项目资料，区分历史证据与本次运行。无需等待第二模型，禁止代填回读。
 3. 找出首个影响设计判断的差异，记录原件依据、修改前后、未通过项。用副本复验，遵守主库交付标准。输入、凭据与未授权工程文件保留本地。
 
