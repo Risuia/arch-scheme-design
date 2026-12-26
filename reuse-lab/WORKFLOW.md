@@ -6,6 +6,15 @@ Windows 解压到可写目录，安装 Python 3.10 或更新版本后双击 demo
 
 在质量、授权、冻结范围和专业硬约束内，以最低综合成本持续交付可用作品，积累可复用资产，减少负责人参与。只有负责人明确变更才调整此原则。阶段目标、工具和预算可随证据更新。停掉低价值工作也是有效决策。
 
+### 执行约束｜继续任务与交接
+
+先核当前指令、冻结对象及实际输入版本。未明确解除冻结时，项目只读。缺记录只暂停受影响的动作，先补事实或转向独立事项。普通讨论不填表。正式立项、重试投入或拟交付时，由执行者在已有本地交接 JSON 的 decision 字段记录下列内容，运行 python decision.py 交接文件路径。不得要求用户代填，不把真实资料提交到公开库。
+
+- goal、reason、action 分别填目标、投入或停止理由及动作。stop 补 resume_if 即停止，退出码 0 的 STOP 不允许继续。
+- study、produce、optimize、deliver 均填 user（使用者）、acceptance（成功表现）、benchmark（对标证据或缺证原因）、reuse（复用选择）、owner、limit（时间或费用上限）、stop_if、scope。冻结时 scope=read_only，仅 study 或 stop。生产、优化和拟交付须 scope=authorized 且 authorization 指向已核对的授权原文。不得自行解冻。
+- 优化和拟交付补 evidence、reviewer、finding。优化补 cause（goal、benchmark、resource、execution、feedback 之一）、change、benefit。拟交付补独立依据 independent_basis、实际验证安排 verify_with、继承项 inherit，须异人复核及 status=PASS。
+- HOLD 退出码 2，禁止执行所请求动作。REVIEW_ONLY 只表示字段通过。脚本不验证证据真伪、身份、实际预算或授权，不控制外部工具。必须另外核对原始指令、冻结状态和专业审查。所有结果 release=false。不得把旧回执当作本轮依据。
+
 ### 创造项目共用的七阶段工作流
 
 先判断需要什么，再看库存。现成资产可以扩展选择，不能替项目定方向。沿用原交接记录，每项成果一名责任人，不为七个阶段另设七份报告或七个 Agent。
